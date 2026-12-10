@@ -23,7 +23,7 @@ jobs:
           STAGING="${RUNNER_TEMP}/yarpen-change-numbers"
 
           mkdir -p "${STAGING}"
-          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' ./ "${STAGING}/"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='/AGENTS.md' --exclude='/graphify-out/' ./ "${STAGING}/"
 
           jq \
             --arg version "${VERSION}" \
